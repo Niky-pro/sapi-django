@@ -1,0 +1,38 @@
+{% load static %}
+{% block content %}
+
+<nav class="navbar-perfil"> 
+    <a href="/" class="navbar-logo-pf">
+        <img src="{% static 'img/logo-semaforo1.png' %}" alt="Logo SAPI">
+    </a>
+    <!-- navbar perfil donador: btn-donacion-->
+    <section class="navbar-donacion-disc">
+        <a href="{% url 'donacion' %}" class="btn-pf btn-donacion">Donacion</a>
+    </section>
+    <!-- navbar usuario: btn-publicaciones para ver ; btn-perfil desplegable para ver perfil, editar perfil o cerrar sesion;-->
+    <section class="navbar-usuarios">
+        <a href="{% url 'publi' %}" class="btn-pf btn-publicaciones">Publicaciones</a>
+        <div class="dropdown">
+            <button class="dropdown-btn btn-pf btn-login-hero">Perfil</button>
+            <div class="dropdown-content">
+                <div class="dropdown-item">
+                    <i class="fa-solid fa-user fa-xl"></i>
+                    <!-- perfil dependo del usuario-->
+                    <a href="{% url 'perfdisc' %}">Ver Perfil</a>
+                </div>
+                <div class="dropdown-item">
+                    <i class="fa-solid fa-gear fa-xl" ></i>
+                    <!-- perfil dependo del usuario, al cliquearlo lo va a dirigir al perfil y van a aparecer los potones de edicion-->
+                    <a href="{% url 'perfdisc' %}">Editar Perfil</a>
+                </div>
+                <div class="dropdown-item">
+                    <i class="fa-solid fa-right-from-bracket fa-xl"></i>
+                    <a href="#">Cerrar Sesión</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    
+</nav>
+{% endblock %}

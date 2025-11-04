@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Iniciar Sesión - SAPI{% endblock %}
+
+{% block content %}
+
+    {% include 'includes/navbar-log-reg.html' %}
+    <main class="main-container-reg">
+        
+        <div class="regis-card">
+            
+            <h3 class="card-title">Crear una Cuenta</h3>
+
+            <form method="post" class="form-post" id="registration_form">
+                <!-- Campo RUT/Correo -->
+                <div class="form-row">
+                    <div class="form-group-field">
+                        <label for="rut" class="form-label-reg">RUT</label>
+                        <input type="text" class="form-input-reg" id="rut" name="rut" required placeholder="12345678-9">
+                    </div>
+                    <div class="form-group-field">
+                        <label for="email" class="form-label-reg">Correo</label>
+                        <input type="text" class="form-input-reg" id="email" name="email" required placeholder="lucasmuñoz@gmail.com">
+                    </div>
+                    <div class="form-group-field">
+                        <label for="phono" class="form-label-reg">Telefono</label>
+                        <input type="text" class="form-input-reg" id="phono" name="phono" required placeholder="+56 9...">
+                    </div>
+                </div>
+                <!-- Campo Nombres/Apellidos -->
+                <div class="form-row">
+                    <div class="form-group-field">
+                        <label for="name" class="form-label-reg">Nombres</label>
+                        <input type="text" class="form-input-reg" id="name" name="name" required placeholder="Prime.Nombre  Segundo.Nombre">
+                    </div>
+                    <div class="form-group-field">
+                        <label for="plastname" class="form-label-reg">Apellidos</label>
+                        <input type="text" class="form-input-reg" id="plastname" name="plastname" required placeholder="Apellido.Paterno  Apellido.Materno">
+                    </div>
+                    <div class="form-group-field">
+                        <label for="user_type" class="form-label-reg">Tipo de Usuario</label>
+                        <select name="user_type" id="user_type" class="form-select-multiple" multiple required>
+                            <option value="Disabled">Discapacitado</option>
+                            <br>
+                            <option value="donor">Donador</option>
+                        </select>
+                        <p>Se puede seleccionar más de una opcion.</p>
+                        
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group-field">
+                        <label for="password" class="form-label">Contraseña:</label>
+                        <input type="password" class="form-input-reg" id="password" name="password" required>
+                    </div>
+                    <div class="form-group-field">
+                        <label for="password" class="form-label-reg">Repetir Contraseña:</label>
+                        <input type="password" class="form-input-reg" id="password" name="password" required>
+                    </div>
+                </div>
+                <div id="disability_fields_container" class="form-row" style="display: none;">
+                    <div class="form-group-field">
+                        <label for="archive" class="form-label">Adjuntar Credencial de Discapacidad</label>
+                        <input type="file" class="form-input" id="archive" name="archive" accept="image/*,application/pdf" required >
+                    </div>
+                    <div  class="form-group-field">
+                        <label for="archive" class="form-label">Discapacidad</label>
+                        <select name="disc_type" id="disc_type" class="form-select-multiple" multiple required>
+                            <option value="visual">Disc. Visual</option>
+                            <br>
+                            <option value="paraplegia">Paraplegía</option>
+                            <br>
+                            <option value="sclerosis">Esclerosis múltiple</option>
+                            <option value="other">Otro</option>
+                        </select>
+                        <p>Se puede seleccionar más de una opcion.</p>
+                    </div>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms" class="checkbox-label">
+                        Creando tu cuenta aceptas los <a href="#" class="terms-link">Términos y Condiciones</a>.
+                    </label>
+                </div>
+                <!-- Botón Registrarse -->
+                 <!-- Se deben guardar los datos y lo manda a iniciar sesion -->
+                <a href="{% url 'login' %}" class="btn-reg btn-register">Registrarse</a>
+            </form>
+
+            <div class="divider"></div>
+
+            <!-- Botón Iniciar Sesión -->
+            <p class="text-center text-muted">¿Ya tienes una cuenta?
+                <a href="{% url 'login' %}" type="submit" class="btn-regi">Iniciar Sesión</a>
+            </p>    
+        </div>
+    </main>
+    {% endblock %}
+    {% block extra_js %}
+    <script>
+        // Obtener referencias a los elementos
+        const userTypeSelect = document.getElementById('user_type');
+        const disabilityContainer = document.getElementById('disability_fields_container');
+        
+        // Campos requeridos dentro del contenedor (credencial y tipo de discapacidad)
+        const credentialInput = document.getElementById('archive');
+        const discTypeSelect = document.getElementById('disc_type');
+        
+        // La función que maneja la visibilidad
+        function toggleDisabilityFields() {
+            // Recorre todas las opciones seleccionadas
+            const selectedOptions = Array.from(userTypeSelect.selectedOptions).map(option => option.value);
+            
+            // Verifica si 'Disabled' (Discapacitado) está entre las opciones seleccionadas
+            const isDiscapacitadoSelected = selectedOptions.includes('Disabled');
+
+            if (isDiscapacitadoSelected) {
+                // Mostrar el contenedor y sus campos
+                disabilityContainer.style.display = 'flex';
+                // Hacer los campos requeridos
+                credentialInput.required = true;
+                discTypeSelect.required = true;
+            } else {
+                // Ocultar el contenedor
+                disabilityContainer.style.display = 'none';
+                // Remover el atributo 'required' para permitir el envío del formulario
+                credentialInput.required = false;
+                discTypeSelect.required = false;
+            }
+        }
+
+        // 1. Asignar el evento 'change' al select para que la función se ejecute cuando cambie la selección
+        userTypeSelect.addEventListener('change', toggleDisabilityFields);
+
+        // 2. Ejecutar la función una vez al cargar la página (por si hay opciones preseleccionadas)
+        toggleDisabilityFields();
+    </script>
+{% endblock %}

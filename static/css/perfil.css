@@ -1,0 +1,71 @@
+/* ====================
+    NAVBAR
+    ===================*/
+.navbar-perfil {
+    background-color: var(--amarillo-base); 
+    padding: 15px 30px; 
+    display: flex; 
+    align-items: center; 
+    height: 100px; 
+    max-width: 100%;
+    justify-content: space-between;
+}
+.navbar-logo-pf img { height: 90px;}
+
+.navbar-donacion-disc a{
+    display: none; /* Oculto por defecto */
+    /* aparece si el usuario tiene perfil donador */
+}
+.btn-pf{
+    padding: 15px 20px;
+    border-radius: 25px;
+    margin-left: 10px;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-family: var(--font-subtitulo);
+    display: inline-block;
+}
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+.dropdown-content {
+  position: absolute;
+  display: none;
+  background-color: var(--btn2);
+  width: 200px;
+  color: white;
+  min-width: 130px;
+  top: 60px;
+  right: -15px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(150, 122, 32, 0.315);
+  z-index: 1;
+}
+.dropdown-item { /* Nuevo contenedor para cada ítem */
+    display: flex; /* **Alinea horizontalmente los elementos** */
+    justify-content: space-between; /* **Mueve el ícono a la derecha** */
+    align-items: center; /* Alinea verticalmente los elementos */
+    color: white; /* Color para los íconos */
+    padding: 20px 16px; /* Padding aplicado al contenedor principal del ítem */
+}
+.dropdown-content a {
+  color: white;
+  padding: 12px 16px;
+  font-family: var(--font-subtitulo);
+  font-size: 1.1rem;
+  text-decoration: none;
+  padding: 0 15px;
+  flex-grow: 1;
+}
+.dropdown-item:hover{
+  background-color: #e7bc81;
+  border-radius: 15px;
+}
+/* Muestra el menú desplegable cuando pasas el cursor sobre el botón */
+.dropdown:hover .dropdown-content {
+  display: block;
+}

@@ -1,0 +1,11 @@
+cree lo que es sesion.html con su js y css
+una cosa que me fallaba mucho al principio era lo que es el index.html
+este imponia su js (si es que tiene) y su css a otras paginas hijas (que se extienden
+de esta) la solucion fue simplemente colocar {% block extra_css %}
+{% endblock %} para cerrar el bloque el estilo de index y su js (si es que tiene)
+y asi no se impone directamente a sus paginas hijas y afecte su estilo o funcionalidades
+esto pasa con todas las extensiones de alguna pagina que sea la padre
+ej si ahora mismo hago una extension de sesion como sesionadmin y no cierro los bloques
+de su css y js este los va a imponer obligatoriamente en las paginas hijas que seria sesionadmin
+y tambien añadi 'pages' a lo que es INSTALLED_APPS en settings de django_proyect
+eso por ahora

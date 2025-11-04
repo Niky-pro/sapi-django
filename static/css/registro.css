@@ -1,0 +1,130 @@
+        
+        .regis-card {
+            padding: 40px; 
+            width: 100%;
+            max-width: 1200px;
+            margin: 50px auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(150, 122, 32, 0.315); 
+            border-radius: 15px;
+            box-sizing: border-box;
+        }
+        
+        .regis-card h3 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            color: var(--letra);
+            font-family: var(--font-titulo);
+            font-size: 2rem;
+            
+        }
+        /* Fila del Formulario */
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px; /* Espacio entre las dos columnas */
+            margin-bottom: 20px;
+        }
+        /* Contenedor individual de cada campo */
+        .form-group-field { width: calc(50% - 10px); }
+        .form-group-field p {font-family: var(--font-subtitulo); color: var(--sub-letra); justify-content: left; display: flex; font-size: 0.90rem; }
+        /* Titulo form */
+        .form-label-reg {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--letra); 
+            font-family: var(--font-subtitulo);
+            font-size: 1.2rem;
+        }
+        .form-input-reg {
+            width: 100%; 
+            padding: 12px 15px; 
+            border: 1px solid #2915029a;
+            border-radius: 4px; 
+            box-sizing: border-box;
+            font-family: var(--font-subtitulo);
+            font-size: 1rem;
+        }
+        .form-input-reg:focus { outline: none; box-shadow: 0 0 0 0.25rem rgba(217, 108, 61, 0.25);}
+        /* Tipos de usuarios */
+        .form-select-multiple {
+            height: 70px; /* Altura para mostrar varias opciones */
+            width: 100%; 
+            padding: 12px 15px; 
+            border: 1px solid #2915029a;
+            border-radius: 5px; 
+            box-sizing: border-box;
+            font-family: var(--font-subtitulo);
+            font-size: 1rem;
+            color: var(--letra);
+            overflow-y: auto; /* scrol si hay muchas opciones */
+        }
+        .form-select-multiple:focus{ outline: none; box-shadow: 0 0 0 0.25rem rgba(217, 108, 61, 0.25);}
+        .form-select-multiple option{ color: var(--sub-letra);}
+        .form-select-multiple option:checked { background-color: var(--marroncito); color: white;
+        padding-left: 10px;}
+
+        /* terminos ycondiciones */
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin-top: 20px;
+            margin-bottom: 30px;
+            color:var(--letra);
+            font-size: 1.09rem;
+        }
+        .checkbox-group input[type="checkbox"] {
+            /* Personalización básica del checkbox */
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        .checkbox-label{font-family: var(--font-subtitulo);}
+        .terms-link { color: rgb(47, 47, 202); font-weight: 600;}
+
+        .btn-reg {
+            display: block;
+            width: 50%;
+            padding: 15px 20px;
+            font-weight: 700;
+            text-align: center;
+            margin: 0 auto;
+            cursor: pointer;
+            border: none;
+            border-radius: 25px;
+            font-family: var(--font-subtitulo); 
+            font-size: 1.3rem;
+        }
+        .btn-register { 
+            background-color: var(--btn1); 
+            color: white; 
+            text-decoration: none;
+        }
+
+        .btn-register:hover {  transform: translateY(-3px);}
+
+        /* ------------------------------------------------ */
+        /* 7. Responsividad para Móviles (Breakpoint en 768px) */
+        /* ------------------------------------------------ */
+        @media (max-width: 768px) {
+            .login-card {
+                padding: 30px 20px;
+            }
+            .form-row {
+                flex-direction: column; /* Apila las columnas verticalmente */
+                gap: 0;
+            }
+            .form-group-field {
+                width: 100%; /* Ancho completo */
+                margin-bottom: 15px;
+            }
+            .card-title {
+                font-size: 2rem;
+            }
+            .btn-log {
+                padding: 12px 20px;
+                font-size: 1.1rem;
+            }
+        }

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Iniciar Sesión - SAPI{% endblock %}
+
+{% block content %}
+
+    {% include 'includes/navbar-log-reg.html' %}
+    <main class="main-container">
+        
+        <div class="login-card">
+            
+            <h3 class="card-title">Iniciar Sesión</h3>
+
+            <form method="post">
+                <!-- Campo Usuario/Email -->
+                <div class="form-group">
+                    <label for="username" class="form-label">Email</label>
+                    <input type="text" class="form-input" id="username" name="username" required>
+                </div>
+                <!-- Campo Contraseña -->
+                <div class="form-group" style="margin-bottom: 30px;">
+                    <label for="password" class="form-label">Contraseña:</label>
+                    <input type="password" class="form-input" id="password" name="password" required>
+                </div>
+
+                <!-- Botón Ingresar -->
+                <!-- Ingresa al perfil dependiendo del usuario -->
+                <a href="{% url 'perfdisc' %}" class="btn-log btn-login-log">Ingresar</a>
+            </form>
+
+            <div class="divider"></div>
+            <!-- Botón registrarse -->
+            <p class="text-center text-muted">¿No tienes cuenta?
+                <a href="{% url 'registro' %}" class="btn-regi">Registrarse</a>
+            </p>
+        </div>
+    </main>
+
+{% endblock %}

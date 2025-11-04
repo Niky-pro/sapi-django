@@ -1,0 +1,114 @@
+/* Variables de colores */
+:root {
+    --amarillo-base: #fff7c9;
+    --amarillo-linea: #fffbe5;
+    --marroncito: #d3b577;
+    --marron: #a77425;
+    --btn1: #ca5428;
+    --btn2: #e4a652;
+    --btn3: #a0a624;
+    --letra: #000000;
+    --sub-letra: #555;
+    --font-titulo: 'Oswald', sans-serif;
+    --font-subtitulo: 'Roboto', sans-serif;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.footer {
+    background-color: var(--amarillo-base);
+    color: #333333;
+    padding: 40px 20px 20px;
+    margin-top: auto;
+}
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    padding-bottom: 30px; 
+}
+.footer-section h3 {
+    font-family: var(--font-titulo);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--letra);
+    font-weight: 600;
+}
+.footer-contacto h3 {
+    font-family: var(--font-titulo);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--letra);
+    font-weight: 600;
+}
+.footer-section p {
+    font-family: var(--font-subtitulo);
+    line-height: 1.6;
+    color: #555555;
+    margin-bottom: 10px;
+    text-align: justify;
+    padding-right: 45px;
+    font-size: 1.1rem;
+}
+.footer-contacto p {
+    font-family: var(--font-subtitulo);
+    line-height: 1.6;
+    color: #555555;
+    margin-bottom: 10px;
+    text-align: justify;
+    padding-right: 45px;
+    font-size: 1.1rem;
+}
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 2px solid var(--marroncito);
+    margin-top: 20px; 
+    width: 100%;
+    margin: 0 auto;
+}
+.footer-bottom p { font-family: var(--font-subtitulo); color: var(--letra); font-size: 1rem; font-weight: 700;}
+.logo-footer{width: 100px;}
+.footer-container a{ display: block; width: 120px; margin: 0 auto;}
+
+
+@media (max-width: 1400px) {
+    .footer-container { max-width: 1100px; gap: 30px;}
+}
+
+.footer-celular{ display: block;}
+@media (max-width: 768px) {
+    .footer-container { 
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Dividimos la fila en dos: logo y sobre nosotros */
+        grid-template-areas: 
+            "logo about" /* Fila 1: Logo y Sobre Nosotros */
+            "contact contact"; /* Fila 2: Contacto (que ocupa las dos columnas) */
+        gap: 15px 5px;
+        text-align: center;
+        max-width: 100%;
+        padding: 0 15px 35px;
+    }
+    .footer { padding: 30px 15px 15px;}
+    .footer-container a {
+        grid-area: logo;
+        display: block; 
+        width: 120px; 
+        margin: 0 auto;
+        align-self: start;
+        justify-self: center;
+    }
+    .footer-section { grid-area: about; text-align: left; padding-top: 30px;}
+    .footer-section h3 { text-align: left; font-size: 1.3rem;}
+    .footer-section p { text-align: left; padding: 0; font-size: 1rem;}
+    .footer-contacto { grid-area: contact; text-align: center; margin-top: 20px;}
+    .footer-contacto h3 { text-align: center; font-size: 1.3rem;}
+    .footer-contacto p { text-align: center; padding: 0 10px; font-size: 1rem;}
+    .logo-footer { width: auto; height: 100px; margin-top: 30px;}
+    .footer-bottom { width: 70%; margin: 20px auto 0 auto; } 
+}
+

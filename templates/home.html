@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+{% include 'includes/navbar-home.html' %}
+
+<main class="main-content">
+    <!-- Descripción -->
+    <section class="hero-description">
+        
+        <div class="descr-texto">
+            <p>Con nuestra solución, personas mayores o con discapacidad pueden extender el tiempo de luz verde para cruzar con tranquilidad. Activación sencilla y sin impacto en el tránsito normal.</p>
+        </div>
+
+        <div class="descr-image" >
+            <img src="{% static 'img/fondo.png' %}" alt="Cruce peatonal" >
+        </div>
+    </section>
+
+    <!-- tarjeta Section -->
+    <section class="tarjeta-fondo">
+        <div class="tarjeta-section">
+            <h2>¿Cómo conseguir tu Tarjeta SAPI?</h2>
+            
+            <div class="tarjeta-content">
+                <div class="tarjeta-image">
+                    <img src="{% static 'img/tarjetas2.png' %}" alt="Tarjeta SAPI">
+                </div>
+
+                <div class="tarjeta-text">
+                    <p>Si eres una persona mayor o con discapacidad válida, inicia sesión y completa tus datos. Una vez verificada, nos contactaremos contigo para entregarte tu tarjeta.</p>
+
+                    <div class="tarjeta-buttons">
+                        <a href="/login" class="btn btn-login-hero">Obten tu Tarjeta</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios Section -->
+    <section class="beneficios-section">
+        <h2>Beneficios</h2>
+        
+        <ul class="beneficios-list">
+            <li><strong>Cruces Seguros.</strong>
+            <br>
+            <br>
+            <li><strong>Tranquilidad y Conexión:</strong> Contamos con un registro privado de movimientos. En casos de urgencia, extraviós, tus familiares podrán acceder a tu última ubicación conocida.</li>
+            <br>
+            <li><strong>Apoyo Comunitario:</strong> ¿Necesitas un impulso? Puedes crear una pequeña publicación explicando tu situación y dar la oportunidad de recibir apoyo de tu comunidad.</li>
+        </ul>
+    </section>
+
+    <!-- División Section -->
+    <section class="divisor">
+        <div class="linea"></div>
+       <div class="divisor-imagen">
+        <img src="{% static 'img/ciudad.png' %}" alt="ciudad">
+            <div class="divisor-texto">
+                <h2>Total Recaudado $  CLP</h2>
+            </div>
+        </div> 
+    </section>
+        
+    <!-- Donacion Section -->
+    <section class="donacion-section">
+        
+        <h2>¿Quieres hacer una donación?</h2>
+        <div class="donacion-intro">
+        <p >¡Tu apoyo transforma vidas! Inicia sesión, elige la opción "Donador" y podrás:</p></div>
+        <div class="donacion-items">
+        <ul class="donacion-list">
+            <li><strong>Apoyar el Proyecto:</strong> Realiza una donación única para ayudar a mantener SAPI en funcionamiento y seguir mejorando nuestras calles.</li>
+            <br>
+            <li><strong>Ayudar a un Usuario:</strong> Haz una donación directa a un usuario que haya compartido su historia y necesite apoyo.</li>
+        </ul>
+        <div class="donacion-buttons">
+            <a href="/donacion" class="btn btn-donacion">Donación</a>
+        </div>
+    </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,89 @@
+/* ====================
+    NAVBAR SIMPLE
+    ===================*/
+.navbar-top {
+    background-color: var(--amarillo-base); 
+    padding: 15px 30px; 
+    display: flex; 
+    align-items: center; 
+    height: 100px; 
+    max-width: 100%;
+}
+.navbar-logo img { height: 90px; width: auto; display: block; }
+.navbar-logo{ margin: 0 auto;}
+
+
+@media (max-width: 768px) {
+    .navbar-top { flex-direction: column; height: auto; padding: 15px 15px 20px; gap: 15px;}
+    .navbar-logo img { height: 70px;}
+}
+
+/* ====================
+    LOGIN
+    ===================*/
+    /* 1. Contenedor de la Tarjeta (Card) */
+/* 1. Definición de la Paleta de Colores y Tipografía */
+       
+        .login-card {
+            margin: 50px auto;
+            box-shadow:0 10px 30px rgba(150, 122, 32, 0.315);
+            padding: 40px; 
+            width: 100%;
+            max-width: 450px; 
+            box-sizing: border-box;
+            border-radius: 15px;
+        }
+        .login-card h3 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            color: var(--letra);
+            font-family: var(--font-titulo);
+            font-size: 2rem;
+            
+        }
+        .form-group { margin-bottom: 1.5rem;}
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--letra);
+            font-family: var(--font-subtitulo);
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #2915029a;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: var(--font-subtitulo);
+            font-size: 1rem;
+        }
+        .form-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 0.25rem rgba(217, 108, 61, 0.25);
+        }
+        .btn-log {
+            width: 100%;
+            padding: 12px 20px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        .btn-login-log{ background-color: var(--btn1); color: white; font-family: var(--font-subtitulo); font-size: 1.3rem;}
+        .divider {
+            height: 1px;
+            background-color: #e9ecef;
+            margin: 30px 0;
+        }
+        .text-center {
+            text-align: center; font-family: var(--font-subtitulo); font-size: 1rem;
+        }
+        .text-muted { margin-bottom: 10px;}
+        .btn-regi{ color: rgb(47, 47, 202); font-weight: 600;}

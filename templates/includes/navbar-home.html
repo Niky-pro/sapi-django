@@ -1,0 +1,23 @@
+{% load static %}
+
+{% block content %}
+
+<nav class="navbar-home">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>Sistema de Asistencia Peatonal Inteligente</h1>
+            <p class="hero-subtitle">Calles más Seguras e Inclusivas.</p>
+        </div>
+        <div class="hero-image">
+            <img src="{% static 'img/logo-semaforo2.png' %}" alt="Logo SAPI">
+        </div>
+        <div class="hero-buttons">
+            <a href="{% url 'login' %}" class="btn btn-donacion">Donación</a>
+            <a href="{% url 'login' %}" class="btn btn-login-hero">Iniciar Sesión</a>
+            <a href="/publicaciones" class="btn btn-publicaciones">Publicaciones</a>
+        </div>
+    </div>
+        
+</nav>
+
+{% endblock %}

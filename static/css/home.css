@@ -1,0 +1,330 @@
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    width: 100%;
+
+}
+.main-content p, ul{
+    font-size: 1.6rem;
+    font-family: var(--font-subtitulo);
+    
+}
+.main-content h2{
+    font-size: 2.5rem;
+    font-family: var(--font-titulo);
+    color: var(--letra);
+}
+/* ====================
+    NAVBAR 
+    ===================*/
+.navbar-home{
+    background-color: var(--amarillo-base);
+    height: auto;
+    position: relative;
+}
+.hero-content {
+    max-width: 1500px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1.5fr;
+    grid-template-rows: 100px auto;
+    gap: 20px;
+    align-items: start;
+    margin-bottom: 80px;
+}
+.hero-text {
+    grid-column: 1;
+    grid-row: 2;
+    padding-top: 40px;
+}
+.hero-text h1 {
+    font-family: var(--font-titulo);
+    font-size: 4rem;
+
+    color: var(--gris-texto);
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.4rem;
+    color: #555;
+    margin-bottom: 30px;
+    font-family: var(--font-subtitulo);
+}
+.hero-image {
+    grid-column: 2;
+    grid-row: 1/4;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+.hero-image img {
+    width: 100%;
+    max-width: 300px;
+    padding-bottom: 20px;
+    height: auto;
+    margin-right: 100px;
+    display: flex;
+    justify-content: right;
+}
+
+.hero-buttons {
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 10;
+    top: 70px;
+    justify-content: center;
+}
+.btn {
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-family: var(--font-subtitulo);
+}
+.btn-donacion { background-color: var(--btn1);  }
+.btn-login-hero { background-color: var(--btn2); }
+.btn-publicaciones { background-color: var(--btn3); }
+.btn-donacion, .btn-login-hero, .btn-publicaciones{ color: white; padding: 25px 50px 25px 50px; font-size: 1.3rem; }
+.btn-donacion:hover, .btn-login-hero:hover, .btn-publicaciones:hover  { transform: translateY(-3px);}
+
+/* ====================
+    RESPONSIVIDAD
+    ===================*/
+@media (max-width: 1400px) {
+    .hero-content { max-width: 1100px;  grid-template-columns: 2fr 1.5fr; }
+    .hero-text h1 { font-size: 3.5rem;  margin-bottom: 10px;}
+    .hero-subtitle { font-size: 1.2rem; margin-bottom: 20px;}
+    .hero-image img { max-width: 250px;  margin-right: 50px;}
+    .btn-donacion, .btn-login-hero, .btn-publicaciones { padding: 20px 40px; font-size: 1.1rem;}
+    .hero-buttons { gap: 15px;  top: 50px;}
+    .donacion-section { max-width: 1100px;}
+}
+
+/* ====================
+    DESCRIPCIÓN 
+    ===================*/
+.hero-description { 
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 100 auto;
+    gap: 20px;
+    justify-content: center;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.descr-image img{
+    width: 600px;
+    height: auto;
+    justify-content: center;
+    border-radius: 30px;
+}
+.descr-texto p {
+    color: var(--letra);
+    line-height: 1.6;
+    text-align: justify;
+    padding: 60px 100px 0 20%;
+}
+
+/* ====================
+    TARJETA 
+    ===================*/
+.tarjeta-fondo{
+    background-color: var(--amarillo-linea);
+    height: auto;
+    position: relative;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+.tarjeta-section {
+    padding: 40px 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+    
+}
+.tarjeta-content {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    gap: 20px;
+    justify-content: center;
+}
+.tarjeta-image img{
+    width: 65%;
+    margin: none;
+}
+
+.tarjeta-section h2 {
+    color: var(--letra);
+    text-align: left;
+    margin-bottom: 40px;
+    margin-left: 35px;
+    
+}
+.tarjeta-text p {
+    color: var(--letra);
+    line-height: 1.6;
+    margin-bottom: 25px;
+    text-align: justify;
+    padding-right: 10px;
+}
+
+.tarjeta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 15%;
+    
+}
+.tarjeta-buttons a{
+    padding: 30px 50px;
+    font-size: 1.6rem;
+}
+/* ====================
+    SUB TARJETA 
+    ===================*/
+.beneficios-section {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+}
+.beneficios-section h2 {
+    color: var(--letra);
+    text-align: left;
+    margin-bottom: 10px;
+    margin-left: 8%;
+}
+.beneficios-list {
+    padding: 10px  5% 20px 15%;
+    max-width: 1200px;
+}
+.beneficios-list li {
+    font-size: 1.5rem;
+    text-align: justify;
+    color: var(--letra);
+}
+
+/* ====================
+    DIVISOR
+    ===================*/
+.linea {
+    width: 50%;
+    padding: 4px;
+    background-color: var(--marroncito );
+    margin: 0 auto;
+}
+.divisor-imagen {
+    position: relative;
+}
+.divisor-texto {
+    position: absolute; 
+    top: 50%;           
+    left: 0;
+    right: 0;
+    transform: translateY(-50%); 
+    text-align: center; 
+    z-index: 10;        
+}
+.divisor-texto h2 {
+    font-size: 3rem;
+    color: white; 
+    margin: 0;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8); 
+}
+.divisor-imagen img{
+    display:block;
+    margin: 0 auto;
+}
+
+/* ====================
+    DONACION
+    ===================*/
+.donacion-section {
+    padding: 60px 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+.donacion-items{
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 5px;
+    justify-content: center;
+}
+.donacion-section h2 {
+    color: var(--letra);
+    margin-left: 35px;
+    margin-bottom: 20px;
+}
+.donacion-intro {
+    color: var(--letra);
+    margin-bottom: 25px;
+    margin-left: 7%;
+}
+.donacion-buttons{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 15%;
+    margin-bottom: 15%;
+}
+.donacion-buttons a{
+    padding: 30px 80px;
+    font-size: 1.6rem;
+}
+.donacion-list {
+    text-align: justify;
+    padding-left: 10%;
+    color: var(--letra);
+}
+
+
+@media (max-width: 768px) {
+    /* 1. SEMAFORO */
+    .hero-content { grid-template-columns: 1fr; gap: 10px;}
+    .hero-text { grid-row: 2; padding-top: 0;}
+    .hero-text h1 { font-size: 2.5rem; text-align: left; padding-left: 70px;}
+    .hero-text p { font-size: 1.4rem; text-align: left; padding-left: 70px;}
+    .hero-buttons { flex-direction: row; grid-row: 3; margin-left: 10px; top: 20px;}
+    .hero-buttons a { width: 30%; text-align: center; padding: 20px 10px; font-size: 1.2rem; }
+    .hero-image { grid-row: 1; grid-column: 2; justify-content: center; padding-top: 20px;}
+    .hero-image img { margin-right: 0; max-width: 160px; padding-right: 20px;}
+
+    /* 2. DESCRIPCION */
+    .hero-description { grid-template-columns: 1fr; grid-template-rows: auto auto; gap: 0; padding: 0 15px;}
+    .descr-image { grid-row: 1; display: flex; justify-content: center;}
+    .descr-image img { width: 50%; max-width: 450px; height: auto; }
+    .descr-texto p { padding: 20px 60px; font-size: 1.3rem;}
+  
+    /* 3. TARJETA */
+    .tarjeta-content {gap: 5px; grid-template-columns: 1fr;}
+    .tarjeta-image { order: -1; /* Mueve la imagen arriba del texto */ display: flex; justify-content: center;}
+    .tarjeta-image img { width: 70%; max-width: 270px;}
+    .tarjeta-section h2 { font-size: 2rem; margin-bottom: 15px;}
+    .tarjeta-text p { padding: 10px 60px; font-size: 1.3rem;}
+    .tarjeta-buttons {margin-top: 0;}
+    .tarjeta-buttons a {padding: 20px 50px; font-size: 1.2rem; text-align: center;}
+   
+    /* 4. BENEFICIO */
+    .beneficios-section h2 { font-size: 2rem;}
+    .beneficios-list { padding-right: 80px;}
+    .beneficios-list li{ font-size: 1.3rem; }
+  
+    /* 5. DIVISOR */
+    .divisor-imagen img { width: 100%; height: auto; margin-bottom: 30px;}
+    .divisor-texto h2 { font-size: 2.4rem;}
+
+    /* 6. DONADOR */
+    .donacion-section { padding: 10px 60px; }
+    .donacion-items { grid-template-columns: 1fr; gap: 25px; }
+    .donacion-section h2 { text-align: left; margin-left: 0; font-size: 2rem; }
+    .donacion-intro { text-align: left; margin-left: 0;}
+    .donacion-intro p { font-size: 1.3rem;}
+    .donacion-list li { font-size: 1.3rem;}
+    .donacion-buttons { margin-top: 20px; margin-bottom: 20px;}
+    .donacion-buttons a { text-align: center; padding: 20px 70px; font-size: 1.2rem;}
+}
